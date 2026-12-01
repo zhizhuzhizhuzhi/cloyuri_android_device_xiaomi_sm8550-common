@@ -1,0 +1,34 @@
+#
+# Copyright (C) 2023-2024 Paranoid Android
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+SM8550_VARIANT_PATH := device/xiaomi/sm8550-common
+COMMON_PATH := $(SM8550_VARIANT_PATH)
+
+include device/xiaomi/sm8550-platform-common/BoardConfigCommon.mk
+
+# Init
+$(call soong_config_set,libinit,vendor_init_lib,//$(COMMON_PATH):libinit_xiaomi_sm8550)
+TARGET_RECOVERY_DEVICE_MODULES := libinit_xiaomi_sm8550
+
+# Device partition sizes
+BOARD_SUPER_PARTITION_SIZE := 9663676416
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 9659482112
+
+
+# Power
+TARGET_POWERHAL_MODE_EXT := $(COMMON_PATH)/power/power-mode.cpp
+
+# PowerShare
+TARGET_POWERSHARE_NODE := /sys/class/qcom-battery/reverse_chg_mode
+
+# Sensors
+SOONG_CONFIG_NAMESPACES += SENSORS_XIAOMI
+SOONG_CONFIG_SENSORS_XIAOMI += USES_SINGLE_TAP_SENSOR
+SOONG_CONFIG_SENSORS_XIAOMI_USES_SINGLE_TAP_SENSOR := true
+SOONG_CONFIG_SENSORS_XIAOMI += USES_DOUBLE_TAP_SENSOR
+SOONG_CONFIG_SENSORS_XIAOMI_USES_DOUBLE_TAP_SENSOR := true
+SOONG_CONFIG_SENSORS_XIAOMI += USES_UDFPS_SENSOR
+SOONG_CONFIG_SENSORS_XIAOMI_USES_UDFPS_SENSOR := true

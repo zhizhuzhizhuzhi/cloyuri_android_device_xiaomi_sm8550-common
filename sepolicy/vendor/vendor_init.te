@@ -1,0 +1,8 @@
+# Allow vendor init to set fingerprint property
+set_prop(vendor_init, vendor_fp_prop)
+
+# Kalama init applies its existing swappiness policy after post-boot setup.
+allow vendor_init vendor_proc_swappiness:file { open write };
+
+# The existing vendor init.target.rc applies the QCC operating mode.
+set_prop(vendor_init, vendor_qcc_prop)

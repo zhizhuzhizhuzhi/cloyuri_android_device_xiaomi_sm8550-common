@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+filegroup {
+    name: "sm8550_libbase_compat",
+    srcs: ["libbase.cpp"],
+    visibility: ["//system/libbase"],
+}
+filegroup {
+    name: "sm8550_libprocessgroup_compat",
+    srcs: ["libprocessgroup.cpp"],
+    visibility: ["//system/core/libprocessgroup"],
+}
+filegroup {
+    name: "sm8550_libdmabufheap_compat",
+    srcs: ["libdmabufheap.cpp"],
+    visibility: ["//system/memory/libdmabufheap"],
+}
+
+filegroup {
+    name: "sm8550_audio_route_compat",
+    srcs: ["audio_route_vendor_legacy.c"],
+    visibility: ["//system/media/audio_route"],
+}

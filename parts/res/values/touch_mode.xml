@@ -1,0 +1,5 @@
+<resources>
+    <string name="touch_high_sampling_rate_title">High Touch Sampling Rate</string>
+    <string name="touch_high_sampling_rate_footer">Increase touchscreen polling rate</string>
+    <string name="touch_update_failed">Could not apply the requested touch sampling mode</string>
+</resources>

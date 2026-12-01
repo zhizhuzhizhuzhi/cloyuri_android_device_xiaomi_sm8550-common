@@ -1,0 +1,42 @@
+# Camera
+/odm/bin/hw/vendor\.qti\.camera\.provider-service_64 u:object_r:hal_camera_default_exec:s0
+
+# EID
+/(vendor|system/vendor)/bin/hw/vendor\.rongcard\.hardware\.eid@1\.0-service u:object_r:vendor_hal_eid_rc_exec:s0
+
+# Fingerprint
+/data/vendor/fpc(/.*)? u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/fpdump(/.*)? u:object_r:vendor_fingerprint_data_file_fpdump:s0
+/data/vendor/goodix(/.*)? u:object_r:vendor_fingerprint_data_file:s0
+/dev/goodix_fp u:object_r:vendor_fingerprint_device:s0
+/mnt/vendor/persist/goodix(/.*)? u:object_r:vendor_fingerprint_data_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.dtool@1\.0-service u:object_r:vendor_dtool_exec:s0
+
+# NFC
+/(odm|vendor/odm)/bin/hw/android\.hardware\.nfc@1\.2-service-st u:object_r:hal_nfc_default_exec:s0
+/(odm|vendor/odm)/bin/hw/vendor\.nxp\.hardware\.nfc@2\.0-service u:object_r:hal_nfc_default_exec:s0
+
+# Sensors
+/(vendor|system/vendor)/bin/sensor-notifier u:object_r:vendor_sensor_notifier_exec:s0
+
+# SLA
+/(vendor|system/vendor)/bin/hw/vendor\.qti\.sla\.service\@1\.0-service u:object_r:hal_slaservice_qti_exec:s0
+
+# Wifi
+/data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
+/vendor/bin/nv_mac u:object_r:vendor_wcnss_service_exec:s0
+# SNPE's CPU-side FastRPC stub is loaded by the stock system camera process.
+/vendor/lib64/libSnpeHtpV73Stub\.so                u:object_r:vendor_public_lib_file:s0
+
+# Normal UFS LUN BSG interfaces used by qseecomd. LUN4/RPMB retain their
+# existing dedicated Qualcomm labels; raw block-device permissions are unchanged.
+/dev/0:0:0:[0-35] u:object_r:vendor_bsg_device:s0
+
+# Read-only factory Wi-Fi MAC input, distinct from generated /data/vendor/mac_addr.
+/mnt/vendor/persist/kiwi_v2 u:object_r:vendor_fuxi_wifi_factory_file:s0
+/mnt/vendor/persist/kiwi_v2/wlan_mac\.bin u:object_r:vendor_fuxi_wifi_factory_file:s0
+
+# Same-process HAL camera JNI dependencies (AOSPA vendor/xiaomi/camera).
+/(vendor|odm|odm/mount/camera)/lib/rfsa/adsp/libSnpe.*\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib64/(libmialgo_ai_vision|libSNPE|libc\+\+_shared)\.so u:object_r:same_process_hal_file:s0

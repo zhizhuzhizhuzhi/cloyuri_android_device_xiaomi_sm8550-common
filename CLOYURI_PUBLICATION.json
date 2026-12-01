@@ -1,0 +1,8 @@
+{
+  "path": "device/xiaomi/sm8550-common",
+  "repository": "cloyuri_android_device_xiaomi_sm8550-common",
+  "source_revision": "f0923b5699a316d9fb55e3d3b3834e2dd2394d2b",
+  "history": "current source snapshot; upstream ancestry is not included",
+  "excluded_files": [],
+  "verified_upstream_test_keys": []
+}
